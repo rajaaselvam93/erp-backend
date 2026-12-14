@@ -10,6 +10,7 @@ const dashboardRoutes = require('./dashboard.routes');
 const notificationRoutes = require('./notification.routes');
 const moduleApiRoutes = require('./moduleApi.routes');
 const settingsRoutes = require('./settings.routes');
+const darRoutes = require('../dar/routes');
 
 // Business module routes
 const hrmsRoutes = require('./hrms.routes');
@@ -40,6 +41,10 @@ router.use('/data', dynamicRoutes);
 router.use('/dashboard', dashboardRoutes);
 router.use('/notifications', notificationRoutes);
 router.use('/settings', settingsRoutes);
+
+// DAR (Daily Accomplishment Report) mobile API — its own namespace and wire
+// format, so it never changes what the ERP web frontend receives.
+router.use('/dar', darRoutes);
 
 // Business module routes — /api/v1/hrms, /api/v1/crm, etc.
 router.use('/hrms', hrmsRoutes);

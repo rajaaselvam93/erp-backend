@@ -6,6 +6,9 @@ const defaultLimiter = rateLimit({
   max: config.rateLimit.max,
   standardHeaders: true,
   legacyHeaders: false,
+  // The DAR mobile API has its own, higher limiter (src/dar/middleware.js): a
+  // device that syncs a queue of records would exhaust this one in seconds.
+  skip: (req) => (req.originalUrl || '').startsWith('/api/v1/dar'),
   message: {
     success: false,
     message: 'Too many requests, please try again later.',
@@ -14,7 +17,9 @@ const defaultLimiter = rateLimit({
 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 10,
+  // Failed attempts per address per window. Overridable (AUTH_RATE_LIMIT_MAX) so
+  // automated tests can exercise many failures; production keeps the default.
+  max: parseInt(process.env.AUTH_RATE_LIMIT_MAX, 10) || 10,
   standardHeaders: true,
   legacyHeaders: false,
   message: {

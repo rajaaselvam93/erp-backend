@@ -1,5 +1,19 @@
 require('dotenv').config();
 
+/** "k1:abcd,k2:ef01" -> { k1: 'abcd', k2: 'ef01' }. Malformed entries are skipped (the startup check reports an empty ring). */
+function parseKeyRing(raw) {
+  const ring = {};
+  String(raw || '')
+    .split(',')
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .forEach((pair) => {
+      const i = pair.indexOf(':');
+      if (i > 0) ring[pair.slice(0, i).trim()] = pair.slice(i + 1).trim();
+    });
+  return ring;
+}
+
 const config = {
   app: {
     name: process.env.APP_NAME || 'Evvo ERP',
@@ -30,6 +44,21 @@ const config = {
     expiresIn: process.env.JWT_EXPIRES_IN || '15m',
     refreshSecret: process.env.JWT_REFRESH_SECRET || 'default_refresh_secret',
     refreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '7d',
+  },
+  // Refresh-token rotation (Stage 1). V2 is off until the migration has been applied and the key ring is provisioned.
+  refresh: {
+    v2Enabled: process.env.REFRESH_V2_ENABLED === 'true',
+    // How long a lost refresh response can be recovered by presenting the old token again.
+    replayWindowSeconds: parseInt(process.env.REFRESH_REPLAY_WINDOW_SECONDS, 10) || 86400,
+    // Short lock wait inside the rotation transaction, so a stuck row fails fast (transient) instead of for 50 s.
+    lockWaitSeconds: parseInt(process.env.REFRESH_LOCK_WAIT_SECONDS, 10) || 5,
+    // Successor-token derivation key ring: "kid:hexkey,kid2:hexkey" plus the active kid.
+    successorKeys: parseKeyRing(process.env.REFRESH_SUCCESSOR_KEYS),
+    successorActiveKid: process.env.REFRESH_SUCCESSOR_ACTIVE_KID || '',
+    // Limits for POST /auth/refresh. Per address (generous: phones share carrier addresses) and per user.
+    rateLimitWindowMs: parseInt(process.env.REFRESH_RATE_LIMIT_WINDOW_MS, 10) || 15 * 60 * 1000,
+    rateLimitIpMax: parseInt(process.env.REFRESH_RATE_LIMIT_IP_MAX, 10) || 600,
+    rateLimitUserMax: parseInt(process.env.REFRESH_RATE_LIMIT_USER_MAX, 10) || 60,
   },
   encryption: {
     key: process.env.ENCRYPTION_KEY || 'default_encryption_key_32chars!!',

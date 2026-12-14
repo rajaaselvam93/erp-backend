@@ -2,8 +2,11 @@ const express = require('express');
 const router = express.Router();
 const { authenticate } = require('../middleware/auth.middleware');
 const ctrl = require('../controllers/inventory.controller');
+const { shadow } = require('../middleware/legacyInventoryShadow.middleware');
 
 router.use(authenticate);
+// Observe only (INV-B7 shadow mode): logs what the proposed matrix would refuse; never blocks.
+router.use(shadow);
 
 router.get('/stats', ctrl.getStats);
 

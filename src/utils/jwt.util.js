@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const config = require('../config');
 
@@ -37,7 +38,10 @@ const decodeToken = (token) => {
 
 const generateTokenPair = (payload) => {
   const accessToken = generateToken(payload);
-  const refreshToken = generateRefreshToken({ id: payload.id });
+  // jti keeps two refresh tokens minted for one user in the same second distinct.
+  // Without it the token is byte-identical, which a unique index on the token hash
+  // (refresh-token rotation, Stage 1) would reject.
+  const refreshToken = generateRefreshToken({ id: payload.id, jti: crypto.randomUUID() });
   return { accessToken, refreshToken };
 };
 

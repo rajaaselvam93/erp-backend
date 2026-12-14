@@ -1,0 +1,191 @@
+{
+  "dashboard.erp.inventoryAlerts.row": {
+    "current_stock": "string",
+    "item_name": "string",
+    "reorder_level": "string"
+  },
+  "dashboard.stats.erp": {
+    "activeProjects": "number",
+    "customers": "number",
+    "employees": "number",
+    "inventoryItems": "number",
+    "openPurchaseOrders": "number",
+    "totalRevenue": "number"
+  },
+  "error.notfound": {
+    "message": "string",
+    "success": "boolean"
+  },
+  "error.validation": {
+    "errors": [
+      {
+        "field": "string",
+        "message": "string"
+      }
+    ],
+    "message": "string",
+    "success": "boolean"
+  },
+  "item.create.response": {
+    "data": {
+      "barcode": "string",
+      "category": "string",
+      "companyId": "string",
+      "costPrice": "number",
+      "createdAt": "string",
+      "currentStock": "number",
+      "id": "string",
+      "isActive": "boolean",
+      "isTracked": "boolean",
+      "itemName": "string",
+      "metadata": {},
+      "reorderLevel": "number",
+      "reorderQuantity": "number",
+      "sku": "string",
+      "unitOfMeasure": "string",
+      "unitPrice": "number",
+      "updatedAt": "string",
+      "warehouseId": "string"
+    },
+    "message": "string",
+    "success": "boolean"
+  },
+  "item.get.response": {
+    "data": {
+      "barcode": "null",
+      "category": "null",
+      "companyId": "string",
+      "costPrice": "string",
+      "createdAt": "string",
+      "currentStock": "string",
+      "deletedAt": "null",
+      "description": "null",
+      "id": "string",
+      "image": "null",
+      "isActive": "boolean",
+      "isTracked": "boolean",
+      "itemName": "string",
+      "metadata": {},
+      "reorderLevel": "string",
+      "reorderQuantity": "string",
+      "sku": "string",
+      "unitOfMeasure": "string",
+      "unitPrice": "string",
+      "updatedAt": "string",
+      "warehouse": {
+        "capacity": "null",
+        "city": "string",
+        "companyId": "string",
+        "company_id": "string",
+        "country": "null",
+        "createdAt": "string",
+        "deletedAt": "null",
+        "id": "string",
+        "isActive": "boolean",
+        "location": "null",
+        "managerId": "null",
+        "metadata": {},
+        "updatedAt": "string",
+        "warehouseCode": "string",
+        "warehouseName": "string"
+      },
+      "warehouseId": "string",
+      "warehouse_id": "string"
+    },
+    "message": "string",
+    "success": "boolean"
+  },
+  "item.list.response": {
+    "data": [
+      {
+        "barcode": "string",
+        "category": "string",
+        "companyId": "string",
+        "costPrice": "string",
+        "createdAt": "string",
+        "currentStock": "string",
+        "deletedAt": "null",
+        "description": "null",
+        "id": "string",
+        "image": "null",
+        "isActive": "boolean",
+        "isTracked": "boolean",
+        "itemName": "string",
+        "metadata": {},
+        "reorderLevel": "string",
+        "reorderQuantity": "string",
+        "sku": "string",
+        "unitOfMeasure": "string",
+        "unitPrice": "string",
+        "updatedAt": "string",
+        "warehouse": {
+          "id": "string",
+          "warehouseName": "string"
+        },
+        "warehouseId": "string",
+        "warehouse_id": "string"
+      }
+    ],
+    "meta": {
+      "limit": "number",
+      "page": "number",
+      "total": "number",
+      "totalPages": "number"
+    },
+    "success": "boolean"
+  },
+  "transaction.create.response": {
+    "data": {
+      "companyId": "string",
+      "createdAt": "string",
+      "createdBy": "string",
+      "id": "string",
+      "itemId": "string",
+      "notes": "string",
+      "quantity": "number",
+      "transactionDate": "string",
+      "transactionType": "string",
+      "unitCost": "number"
+    },
+    "message": "string",
+    "success": "boolean"
+  },
+  "warehouse.create.response": {
+    "data": {
+      "city": "string",
+      "companyId": "string",
+      "createdAt": "string",
+      "id": "string",
+      "isActive": "boolean",
+      "metadata": {},
+      "updatedAt": "string",
+      "warehouseCode": "string",
+      "warehouseName": "string"
+    },
+    "message": "string",
+    "success": "boolean"
+  },
+  "warehouse.list.response": {
+    "data": [
+      {
+        "capacity": "string",
+        "city": "string",
+        "companyId": "string",
+        "company_id": "string",
+        "country": "string",
+        "createdAt": "string",
+        "deletedAt": "null",
+        "id": "string",
+        "isActive": "boolean",
+        "location": "string",
+        "managerId": "null",
+        "metadata": {},
+        "updatedAt": "string",
+        "warehouseCode": "string",
+        "warehouseName": "string"
+      }
+    ],
+    "message": "string",
+    "success": "boolean"
+  }
+}

@@ -146,7 +146,12 @@ class AuthService {
     await emailService.sendPasswordChanged(user.email, user.firstName);
   }
 
-  async changePassword(userId, currentPassword, newPassword) {
+  /**
+   * @param {{keepSession?: () => Promise<object|null>}} [options] keepSession may rotate the caller's own
+   *   refresh token and return a fresh pair; when it returns null every session is revoked (the old behaviour).
+   * @returns {Promise<object|null>} the fresh token pair, or null
+   */
+  async changePassword(userId, currentPassword, newPassword, { keepSession } = {}) {
     const user = await userRepo.findById(userId);
     if (!user) {
       throw Object.assign(new Error('User not found'), { statusCode: 404 });
@@ -158,7 +163,9 @@ class AuthService {
     }
 
     await user.update({ password: newPassword });
-    await RefreshToken.update({ isRevoked: true }, { where: { userId } });
+    const tokens = typeof keepSession === 'function' ? await keepSession() : null;
+    if (!tokens) await RefreshToken.update({ isRevoked: true }, { where: { userId } });
+    return tokens;
   }
 }
 
